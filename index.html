@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网页版贺卡</title>
+    <style>
+        table{
+            border-collapse: collapse; /*合并表格边框，避免出现双线*/
+            margin-bottom: 30px;
+        }
+        th,td{
+            border: 1px solid #000;
+            padding: 8px 15px;
+            text-align: center;
+        }
+        body{ /*整体页面布局*/
+            margin: 0;
+            padding:30px;
+            font-family: "微软雅黑",sans-serif;
+            background:#fff2f6;
+        }
+        .card{
+            width: 380px;
+            height: 670px;
+            background: url(bg.jpg) center/contain no-repeat;
+            background-color: #fff;
+            margin:0 auto;/*贺卡整体居中*/
+            position: relative;/*文字定位参考*/
+        }
+        .shu-text{/*竖排文字*/
+            writing-mode: vertical-rl;/*文字从右向左排列*/
+            text-orientation: upright;/*文字保持；立正，不旋转*/
+            font-family: "华文行楷","行楷","KaiTi",sans-serif;
+            font-size: 30px;
+            color: #000;
+            letter-spacing: 7px; /*字间距，避免太挤*/
+            line-height: 0.8;/*行间距*/
+            position: absolute;
+            right:0px;
+            top:50px;
+        }
+        .shu-text p:not(:first-child)/*除了第一行，其他行缩进*/{
+            margin-top: 2em;
+        }
+       audio{
+        display: block;
+        margin: 25px auto 0;
+       }
+      .petal{
+        position: fixed;
+        top: -50px;
+        width: 30px;
+        height: 30px;
+        background: url("花瓣.png") center/contain no-repeat;
+        opacity: 0.8;
+        pointer-events: none;
+        animation: fall linear infinite;
+        left: 0;   
+        z-index: 9999;
+    }
+      @keyframes fall{
+        0%{
+            transform: translateY(0) translateX(0) rotate(0deg);
+        }
+        100%{
+            transform: translateY(100vh) translateX(-1200px) rotate(720deg);/*让花瓣从最右边向左飘2000像素*/
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="petal" style="top:100px; left:100px;"></div>
+    <table>
+        <tr>
+            <th width="150px">学号</th>
+            <th width="150px">姓名</th>
+            <th width="150px">实验题目</th>
+        </tr>
+        <tr>
+            <td>202412904217</td>
+            <td>马宝娟</td>
+            <td>利用CSS+HTML制作一个网页版贺卡</td>
+        </tr>
+    </table>
+    <div class="card">
+        <div class="shu-text">
+            <p>祝：</p>
+            <p>母亲节快乐</p>
+            <p>萱草花开，温暖向阳</p>
+            <p>岁岁安然，长乐无忧</p>
+            <p>愿您鬓边霜雪，皆成温柔月光</p>
+            <p>愿岁月善待，予您岁岁安康</p>
+        </div>
+    </div>
+    <audio controls loop>
+        <source src="萱草花 (原唱：张小斐).mp3" type="audio/mpeg">
+    </audio><!-- 添加背景音乐 -->
+<script>
+    function createPetal(){
+        // 从右上角生成花瓣，慢慢铺满全屏
+        const petal = document.createElement("div");
+        petal.classList.add("petal");
+
+        // 随机大小
+        const size=Math.random()*25+10;
+        petal.style.width=size+"px";
+        petal.style.height=size+"px";
+
+        // 70%从顶部右上角生成，30%从右侧边栏生成（专门填右边空白）
+        if(Math.random() < 0.7){
+        // 原来的顶部生成
+            petal.style.top="0px";
+            petal.style.left=(100-Math.random()*70)+"vw";
+        }else{
+        // 新增：右侧边栏随机位置生成
+            petal.style.top=Math.random()*60+"vh";
+            petal.style.left="95vw";
+        }
+
+        const duration=Math.random()*8+5;
+        petal.style.animationDuration=duration+"s";
+        
+        document.body.appendChild(petal);
+
+        // 飘落到底部后自动移除
+        setTimeout(()=>{
+            petal.remove();
+        },duration*1000)
+    }
+setInterval(createPetal,350);//数字越大，花瓣越少
+</script>
+</body>
+</html>
