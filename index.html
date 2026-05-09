@@ -6,27 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>网页版贺卡</title>
     <style>
-        table{
-            border-collapse: collapse; /*合并表格边框，避免出现双线*/
-            margin-bottom: 30px;
-        }
-        th,td{
-            border: 1px solid #000;
-            padding: 8px 15px;
-            text-align: center;
-        }
         body{ /*整体页面布局*/
             margin: 0;
             padding:30px;
             font-family: "微软雅黑",sans-serif;
             background:#fff2f6;
+           top:50px;
         }
         .card{
             width: 380px;
             height: 670px;
             background: url(bg.jpg) center/contain no-repeat;
             background-color: #fff;
-            margin:0 auto;/*贺卡整体居中*/
+            margin:60px auto 0;/*贺卡整体居中*/
             position: relative;/*文字定位参考*/
         }
         .shu-text{/*竖排文字*/
@@ -72,18 +64,6 @@
 </head>
 <body>
     <div class="petal" style="top:100px; left:100px;"></div>
-    <table>
-        <tr>
-            <th width="150px">学号</th>
-            <th width="150px">姓名</th>
-            <th width="150px">实验题目</th>
-        </tr>
-        <tr>
-            <td>202412904217</td>
-            <td>马宝娟</td>
-            <td>利用CSS+HTML制作一个网页版贺卡</td>
-        </tr>
-    </table>
     <div class="card">
         <div class="shu-text">
             <p>祝：</p>
@@ -121,7 +101,7 @@
 
         const duration=Math.random()*8+5;
         petal.style.animationDuration=duration+"s";
-        
+
         document.body.appendChild(petal);
 
         // 飘落到底部后自动移除
@@ -129,7 +109,7 @@
             petal.remove();
         },duration*1000)
     }
-setInterval(createPetal,350);//数字越大，花瓣越少
+setInterval(createPetal,150);//数字越大，花瓣越少
 </script>
 </body>
 </html>
